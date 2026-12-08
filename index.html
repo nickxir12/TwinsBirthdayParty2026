@@ -248,7 +248,7 @@
     Πρόσθεσε το τραγούδι σου
   </a>
   <div class="spot reveal">
-    <iframe src="https://open.spotify.com/embed/playlist/5uX8wP2afMo4bM5Y9RSzE3?utm_source=generator" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify playlist του πάρτι"></iframe>
+    <div id="spotEmbed"></div>
   </div>
 </section>
 
@@ -565,12 +565,37 @@
   song.addEventListener('error', () => { music.style.display = 'none'; });
   document.getElementById('musicBtn').addEventListener('click', e => {
     e.stopPropagation();
-    if (song.paused) { userPaused = false; song.play().catch(() => {}); }
-    else { userPaused = true; song.pause(); }
+    if (song.paused) {
+      userPaused = false; pausedBySpotify = false;
+      if (spotify && spotifyPlaying) spotify.pause();   // our song takes over from Spotify
+      song.play().catch(() => {});
+    } else { userPaused = true; song.pause(); }
   });
+
+  // Spotify playlist: pause our song while Spotify plays, resume when it stops
+  let spotify = null, spotifyPlaying = false, pausedBySpotify = false;
+  window.onSpotifyIframeApiReady = api => {
+    api.createController(document.getElementById('spotEmbed'),
+      { uri: 'spotify:playlist:5uX8wP2afMo4bM5Y9RSzE3', width: '100%', height: 352 },
+      ctrl => {
+        spotify = ctrl;
+        ctrl.addListener('playback_update', e => {
+          const d = e.data || {};
+          const playing = !d.isPaused && !d.isBuffering;
+          if (playing === spotifyPlaying) return;
+          spotifyPlaying = playing;
+          if (playing) {
+            if (!song.paused) { pausedBySpotify = true; song.pause(); }
+          } else if (pausedBySpotify && !userPaused) {
+            pausedBySpotify = false; song.play().catch(() => {});
+          }
+        });
+      });
+  };
+  const spTag = document.createElement('script'); spTag.src = 'https://open.spotify.com/embed/iframe-api/v1'; spTag.async = true; document.body.appendChild(spTag);
   // start the song on the visitor's first interaction (browsers block autoplay with sound)
   const firstTouch = () => {
-    if (!userPaused && song.paused) song.play().catch(() => {});
+    if (!userPaused && song.paused && !spotifyPlaying) song.play().catch(() => {});
     removeEventListener('pointerdown', firstTouch, true);
   };
   addEventListener('pointerdown', firstTouch, true);
