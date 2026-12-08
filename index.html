@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Πάρτι Γενεθλίων · 24</title>
+<meta name="description" content="Σας προσκαλούμε στο πάρτι γενεθλίων μας! Σάββατο 12/12, 21:00, Παπάγου 112.">
+<meta property="og:title" content="🎈 Πάρτι Γενεθλίων · 24 🎈">
+<meta property="og:description" content="Σάββατο 12/12 · 21:00 · 4ος όροφος, Παπάγου 112">
+<meta property="og:image" content="img/kid0.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Manrope:wght@400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4ece0; --ink:#3a2f2a; --muted:#7a6a60;
+    --red:#e2574c; --pink:#f29bb5; --blue:#5aa6d6; --yellow:#f6c945; --green:#6cc08b; --orange:#f39a5b; --purple:#a98be0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); font-family:Manrope,system-ui,sans-serif;
+    background:var(--paper);
+    background-image:
+      radial-gradient(rgba(120,90,60,.07) 1px, transparent 1.4px),
+      radial-gradient(rgba(120,90,60,.05) 1px, transparent 1.4px);
+    background-size:7px 7px, 11px 11px; background-position:0 0, 3px 5px;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:Comfortaa,Manrope,sans-serif; margin:0}
+  section{position:relative; min-height:100svh; padding:12vh 6vw; display:flex; flex-direction:column; align-items:center; justify-content:safe center; text-align:center}
+
+  /* ---------- bunting ---------- */
+  .bunting{position:absolute; top:0; left:0; right:0; height:110px; pointer-events:none; overflow:hidden}
+  .bunting svg{width:100%; height:100%}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:120px}
+  .eyebrow{font-family:Pacifico,cursive; font-size:clamp(2.2rem,7vw,4.6rem); line-height:1.35; color:var(--red)}
+  .eyebrow .b{color:var(--orange)}
+  .eyebrow .t{display:block; color:var(--red); font-size:.8em; margin-top:.15em}
+  .hero h1{font-size:clamp(1.1rem,3vw,1.6rem); letter-spacing:.06em; color:var(--muted); margin-top:.6rem; font-weight:700}
+  .twins{width:min(520px,86vw); max-height:48vh; object-fit:contain; margin-top:3vh; filter:drop-shadow(0 18px 18px rgba(60,40,20,.25)); animation:bob 4s ease-in-out infinite; cursor:pointer; user-select:none; -webkit-user-drag:none}
+  .big24{position:absolute; font-family:Comfortaa; font-weight:700; font-size:clamp(9rem,34vw,26rem); color:rgba(226,87,76,.08); z-index:-1; top:50%; left:50%; transform:translate(-50%,-40%); pointer-events:none; line-height:1}
+  .scroll-cue{margin-top:4vh; font-weight:600; color:var(--muted); animation:nudge 1.6s ease-in-out infinite}
+  .hint{font-size:.9rem; color:var(--muted); margin-top:.4rem}
+
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+  @keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+  @keyframes jump{0%{transform:translateY(0) scale(1)}30%{transform:translateY(-40px) scale(1.06) rotate(-4deg)}60%{transform:translateY(0) scale(.97)}100%{transform:translateY(0) scale(1)}}
+  .jump{animation:jump .6s ease-out !important}
+
+  /* ---------- invitation ---------- */
+  .card{
+    max-width:760px; background:#fffaf2; border-radius:28px; padding:clamp(28px,5vw,56px);
+    box-shadow:0 2px 0 rgba(0,0,0,.04), 0 30px 60px -20px rgba(80,50,20,.25);
+    position:relative; transform:rotate(-1deg);
+  }
+  .card::before,.card::after{content:""; position:absolute; width:120px; height:30px; background:rgba(246,201,69,.55); top:-14px; transform:rotate(-6deg)}
+  .card::before{left:30px} .card::after{right:30px; transform:rotate(5deg); background:rgba(90,166,214,.45)}
+  .card h2{font-size:clamp(1.6rem,4.5vw,2.4rem); color:var(--red); margin-bottom:1.2rem}
+  .invite{font-size:clamp(1.15rem,2.6vw,1.5rem); line-height:1.7; font-weight:600}
+  .invite .w{display:inline-block; opacity:0; transform:translateY(14px); transition:opacity .5s, transform .5s}
+  .card.in .invite .w{opacity:1; transform:none}
+  .hl{background:linear-gradient(transparent 60%, rgba(242,155,181,.55) 60%)}
+  .hl2{background:linear-gradient(transparent 60%, rgba(246,201,69,.6) 60%)}
+
+  /* ---------- photos ---------- */
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(10px,3vw,40px); width:min(1100px,100%); margin-top:5vh; align-items:end}
+  .kid{position:relative; cursor:pointer; user-select:none}
+  .kid img{width:100%; max-height:52vh; object-fit:contain; object-position:bottom; display:block; filter:drop-shadow(0 14px 14px rgba(60,40,20,.25)); animation:bob 4s ease-in-out infinite; -webkit-user-drag:none; pointer-events:none}
+  .kid:nth-child(2) img{animation-delay:-1s} .kid:nth-child(3) img{animation-delay:-2s} .kid:nth-child(4) img{animation-delay:-3s}
+  .kid:nth-child(odd){transform:rotate(-3deg)} .kid:nth-child(even){transform:rotate(3deg)}
+  .kid .bubble{position:absolute; top:-8px; left:50%; translate:-50% 0; background:#fff; padding:6px 12px; border-radius:14px; font-weight:800; font-size:.9rem; white-space:nowrap; box-shadow:0 6px 16px rgba(0,0,0,.12); opacity:0; transform:scale(.6); transition:.25s; pointer-events:none; z-index:2}
+  .kid.say .bubble{opacity:1; transform:scale(1)}
+  .section-title{font-size:clamp(1.8rem,5vw,3rem); color:var(--ink)}
+  .section-sub{color:var(--muted); margin-top:.6rem; font-weight:600}
+
+  /* ---------- details ---------- */
+  .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; width:min(980px,100%); margin-top:5vh}
+  .tile{background:#fffaf2; border-radius:24px; padding:28px 18px; box-shadow:0 20px 40px -20px rgba(80,50,20,.3); transition:transform .25s}
+  .tile:hover{transform:translateY(-6px) rotate(-1deg)}
+  .tile .ico{font-size:2.4rem}
+  .tile .k{font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:800; margin-top:.4rem}
+  .tile .v{font-family:Comfortaa; font-size:clamp(1.3rem,2.6vw,1.7rem); font-weight:700; margin-top:.3rem}
+  .tile a{color:var(--blue); font-weight:800; text-decoration:none; display:inline-block; margin-top:.6rem}
+  .tile a:hover{text-decoration:underline}
+  .countdown{display:flex; gap:14px; margin-top:5vh; flex-wrap:wrap; justify-content:center}
+  .cd{background:var(--ink); color:#fff; border-radius:18px; padding:14px 18px; min-width:88px}
+  .cd b{display:block; font-family:Comfortaa; font-size:2.2rem; font-variant-numeric:tabular-nums}
+  .cd span{font-size:.75rem; letter-spacing:.1em; text-transform:uppercase; opacity:.75}
+
+  /* ---------- cake ---------- */
+  .cake-wrap{margin-top:6vh; position:relative; width:min(360px,80vw); aspect-ratio:1.1}
+  .cake{position:absolute; inset:auto 0 0 0; height:52%}
+  .layer{position:absolute; left:6%; right:6%; border-radius:14px}
+  .layer.l1{bottom:6%; height:48%; background:#f7d6c6}
+  .layer.l2{bottom:50%; height:40%; left:14%; right:14%; background:#fbe7dc}
+  .icing{position:absolute; left:0; right:0; top:0; height:34%; background:#fff; border-radius:14px 14px 0 0}
+  .icing::after{content:""; position:absolute; left:0; right:0; bottom:-12px; height:14px; background:radial-gradient(circle at 10px 0, #fff 9px, transparent 10px) 0 0/20px 14px repeat-x}
+  .plate{position:absolute; bottom:0; left:-2%; right:-2%; height:8%; background:#d9c7b3; border-radius:50%}
+  .sprinkles{position:absolute; inset:0; background-image:
+     radial-gradient(circle, var(--red) 2px, transparent 2.5px), radial-gradient(circle, var(--blue) 2px, transparent 2.5px), radial-gradient(circle, var(--yellow) 2px, transparent 2.5px), radial-gradient(circle, var(--green) 2px, transparent 2.5px);
+     background-size:37px 29px, 41px 31px, 29px 37px, 47px 23px; background-position:5px 8px, 17px 3px, 11px 19px, 23px 13px; opacity:.85; border-radius:14px}
+  .candles{position:absolute; bottom:calc(52% * .92); left:22%; right:22%; display:flex; justify-content:space-around; align-items:flex-end; height:30%}
+  .candle{width:16px; height:70%; border-radius:4px; background:repeating-linear-gradient(135deg,#fff 0 6px, var(--c,#e2574c) 6px 12px); position:relative; cursor:pointer}
+  .candle::after{content:""; position:absolute; left:50%; top:-8px; width:2px; height:9px; background:#333; translate:-50% 0}
+  .flame{position:absolute; left:50%; bottom:calc(100% + 6px); width:16px; height:26px; translate:-50% 0; background:radial-gradient(ellipse at 50% 70%, #fff7c2 0 25%, #ffcd3c 45%, #ff8a1f 70%, transparent 72%); border-radius:50% 50% 45% 45%/60% 60% 40% 40%; animation:flick .18s infinite alternate; transform-origin:50% 100%; filter:drop-shadow(0 0 10px rgba(255,170,40,.9)); transition:opacity .3s}
+  .candle.out .flame{opacity:0}
+  .candle.out::before{content:""; position:absolute; left:50%; bottom:calc(100% + 4px); width:8px; height:30px; translate:-50% 0; background:linear-gradient(to top, rgba(120,120,120,.5), transparent); border-radius:50%; animation:smoke 1.4s forwards}
+  @keyframes flick{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.08) rotate(2deg)}}
+  @keyframes smoke{to{transform:translateY(-30px) scaleX(2); opacity:0}}
+  .wish{font-family:Pacifico,cursive; font-size:clamp(1.6rem,5vw,2.6rem); color:var(--red); margin-top:4vh; min-height:1.5em; opacity:0; transition:opacity .6s}
+  .wish.show{opacity:1}
+
+  footer{text-align:center; padding:8vh 6vw 14vh; font-family:Comfortaa; font-weight:700; font-size:clamp(1.4rem,4vw,2rem)}
+  footer small{display:block; font-family:Manrope; font-weight:600; font-size:.9rem; color:var(--muted); margin-top:.8rem}
+
+  /* ---------- balloons ---------- */
+  #sky{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden}
+  .balloon{position:absolute; left:0; top:0; width:var(--w); height:calc(var(--w) * 1.9); pointer-events:auto; touch-action:none; cursor:grab; will-change:transform; user-select:none; -webkit-tap-highlight-color:transparent}
+  .balloon.drag{cursor:grabbing}
+  .balloon svg{width:100%; height:100%; overflow:visible; filter:drop-shadow(0 8px 10px rgba(60,40,20,.18))}
+  .balloon.pop svg{animation:pop .18s ease-out forwards}
+  @keyframes pop{to{transform:scale(1.5); opacity:0}}
+  #fx{position:fixed; inset:0; pointer-events:none; z-index:60}
+
+  .hud{position:fixed; right:16px; bottom:16px; z-index:70; display:flex; gap:10px; align-items:center}
+  .hud .count{background:#fffaf2; border-radius:999px; padding:10px 16px; font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.12); font-size:.95rem}
+  .hud button{border:0; border-radius:999px; padding:12px 18px; font:inherit; font-weight:800; background:var(--red); color:#fff; cursor:pointer; box-shadow:0 8px 20px rgba(226,87,76,.4)}
+  .hud button:active{transform:scale(.95)}
+
+  .reveal{opacity:0; transform:translateY(30px); transition:opacity .8s, transform .8s}
+  .reveal.in{opacity:1; transform:none}
+
+  @media (max-width:760px){
+    .gallery{grid-template-columns:repeat(2,1fr); gap:24px 14px}
+    .tiles{grid-template-columns:1fr}
+    .cd{min-width:70px; padding:10px 12px} .cd b{font-size:1.7rem}
+    .hud .count{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .twins,.kid img,.scroll-cue{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<div id="sky" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="bunting" aria-hidden="true"><svg id="bunting" preserveAspectRatio="none"></svg></div>
+  <div class="big24" aria-hidden="true">24</div>
+  <div class="eyebrow">Happy <span class="b">Birthday</span><span class="t">Twins</span></div>
+  <h1>ΠΑΡΤΙ ΓΕΝΕΘΛΙΩΝ · ΣΑΒΒΑΤΟ 12/12</h1>
+  <img class="twins" id="twins" src="img/kid0.png" alt="Τα δίδυμα μωρά, αγκαλιασμένα">
+  <div class="scroll-cue">Κάνε scroll ↓</div>
+  <div class="hint">🎈 Τράβα τα μπαλόνια, πέτα τα ή πάτα τα για να σκάσουν!</div>
+</section>
+
+<!-- ============ INVITATION ============ -->
+<section id="invite">
+  <div class="card reveal" id="card">
+    <h2>Είστε καλεσμένοι! 🎉</h2>
+    <p class="invite" id="inviteText">
+      Σας προσκαλούμε στο πάρτι γενεθλίων μας για να γιορτάσουμε τα <span class="hl">24α γενέθλιά μας</span> και τον αποχαιρετισμό του πολυαγαπημένου <span class="hl2">Ζωγραφοσίτου</span>. Σας περιμένουμε το <b>Σάββατο 12/12</b> στις <b>21:00</b> στον <b>4ο όροφο, Παπάγου 112</b>.
+    </p>
+  </div>
+</section>
+
+<!-- ============ PHOTOS ============ -->
+<section id="photos">
+  <h2 class="section-title reveal">Πώς ξεκινήσαμε… 👶</h2>
+  <p class="section-sub reveal">Πάτα πάνω μας!</p>
+  <div class="gallery">
+    <div class="kid reveal" data-say="Γεια! 👋"><span class="bubble"></span><img src="img/kid1.png" alt="Παιδική φωτογραφία με τζιν καπέλο"></div>
+    <div class="kid reveal" data-say="Τούρτα;! 🎂"><span class="bubble"></span><img src="img/kid2.png" alt="Μωρό με σκουφάκι"></div>
+    <div class="kid reveal" data-say="Έρχεστε; 🥳"><span class="bubble"></span><img src="img/kid3.png" alt="Μωρό με κόκκινο σκουφάκι"></div>
+    <div class="kid reveal" data-say="Σας περιμένω 😎"><span class="bubble"></span><img src="img/kid4.png" alt="Παιδική φωτογραφία με κασκέτο"></div>
+  </div>
+</section>
+
+<!-- ============ DETAILS ============ -->
+<section id="details">
+  <h2 class="section-title reveal">Πότε & πού 📍</h2>
+  <div class="tiles">
+    <div class="tile reveal"><div class="ico">📅</div><div class="k">Ημέρα</div><div class="v">Σάββατο 12/12</div></div>
+    <div class="tile reveal"><div class="ico">🕘</div><div class="k">Ώρα</div><div class="v">21:00</div></div>
+    <div class="tile reveal"><div class="ico">🏠</div><div class="k">Διεύθυνση</div><div class="v">Παπάγου 112<br>4ος όροφος</div>
+      <a href="https://www.google.com/maps/search/?api=1&query=%CE%A0%CE%B1%CF%80%CE%AC%CE%B3%CE%BF%CF%85+112" target="_blank" rel="noopener">Άνοιγμα στον χάρτη →</a></div>
+  </div>
+  <div class="countdown reveal" id="countdown">
+    <div class="cd"><b id="cdD">0</b><span>μέρες</span></div>
+    <div class="cd"><b id="cdH">0</b><span>ώρες</span></div>
+    <div class="cd"><b id="cdM">0</b><span>λεπτά</span></div>
+    <div class="cd"><b id="cdS">0</b><span>δευτ.</span></div>
+  </div>
+</section>
+
+<!-- ============ CAKE ============ -->
+<section id="cake">
+  <h2 class="section-title reveal">Σβήσε τα κεράκια! 🕯️</h2>
+  <p class="section-sub reveal">Πάτα πάνω σε κάθε κεράκι</p>
+  <div class="cake-wrap reveal" id="cakeWrap">
+    <div class="candles" id="candles"></div>
+    <div class="cake">
+      <div class="layer l1"><div class="sprinkles"></div><div class="icing"></div></div>
+      <div class="layer l2"><div class="sprinkles"></div><div class="icing"></div></div>
+      <div class="plate"></div>
+    </div>
+  </div>
+  <div class="wish" id="wish">Χρόνια μας πολλά! 🥳</div>
+</section>
+
+<footer>
+  Σας περιμένουμε! 🎈
+  <small>Σάββατο 12/12 · 21:00 · 4ος όροφος, Παπάγου 112</small>
+</footer>
+
+<div class="hud">
+  <div class="count" id="popCount">💥 0 μπαλόνια</div>
+  <button id="addBtn" aria-label="Πρόσθεσε μπαλόνι">+ 🎈</button>
+</div>
+
+<script>
+(() => {
+  const PARTY = new Date(2026, 11, 12, 21, 0, 0); // Σάββατο 12/12/2026 21:00
+  const COLORS = ['#e2574c','#f29bb5','#5aa6d6','#f6c945','#6cc08b','#f39a5b','#a98be0'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- bunting ---------------- */
+  (function bunting(){
+    const svg = document.getElementById('bunting');
+    const W = 1200, H = 110, n = 14;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    let s = `<path d="M0 12 Q ${W/2} 60 ${W} 12" stroke="#8a7462" stroke-width="2" fill="none"/>`;
+    for (let i = 0; i < n; i++) {
+      const x0 = i * W / n, x1 = (i + 1) * W / n, xm = (x0 + x1) / 2;
+      const y = t => 12 + 96 * (t / W) * (1 - t / W); // follows the string curve
+      const c = COLORS[i % COLORS.length];
+      s += `<path d="M${x0+4} ${y(x0)} L${x1-4} ${y(x1)} L${xm} ${y(xm)+50} Z" fill="${c}" opacity=".9"/>`;
+    }
+    svg.innerHTML = s;
+  })();
+
+  /* ---------------- reveal on scroll ---------------- */
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .2 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // word-by-word invitation
+  const inv = document.getElementById('inviteText');
+  let wi = 0;
+  (function wrap(node){
+    [...node.childNodes].forEach(ch => {
+      if (ch.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        ch.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          const sp = document.createElement('span'); sp.className = 'w'; sp.textContent = part;
+          sp.style.transitionDelay = (wi++ * 45) + 'ms'; frag.appendChild(sp);
+        });
+        ch.replaceWith(frag);
+      } else if (ch.nodeType === 1) wrap(ch);
+    });
+  })(inv);
+
+  /* ---------------- confetti / fx canvas ---------------- */
+  const fx = document.getElementById('fx'), ctx = fx.getContext('2d');
+  let parts = [], DPR = 1;
+  function sizeFx(){ DPR = Math.min(2, devicePixelRatio || 1); fx.width = innerWidth * DPR; fx.height = innerHeight * DPR; ctx.setTransform(DPR,0,0,DPR,0,0); }
+  sizeFx(); addEventListener('resize', sizeFx);
+  function burst(x, y, color, n = 28, power = 7){
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = (0.4 + Math.random()) * power;
+      parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, life: 1, rot: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        c: Math.random() < .5 ? color : COLORS[(Math.random() * COLORS.length) | 0], w: 5 + Math.random() * 6, h: 3 + Math.random() * 4 });
+    }
+  }
+  function confettiRain(){
+    for (let i = 0; i < 160; i++) parts.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * .5, vx: (Math.random() - .5) * 2, vy: 2 + Math.random() * 3,
+      life: 2.2, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, c: COLORS[(Math.random() * COLORS.length) | 0], w: 6 + Math.random() * 6, h: 4 + Math.random() * 4 });
+  }
+
+  /* ---------------- sound ---------------- */
+  let ac;
+  function popSound(){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const len = ac.sampleRate * .12, buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+      const src = ac.createBufferSource(); src.buffer = buf;
+      const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 900 + Math.random() * 900; f.Q.value = .7;
+      const g = ac.createGain(); g.gain.value = .9;
+      src.connect(f).connect(g).connect(ac.destination); src.start();
+    } catch (e) {}
+  }
+
+  /* ---------------- balloons ---------------- */
+  const sky = document.getElementById('sky');
+  const balloons = [];
+  let pops = 0;
+  const popCountEl = document.getElementById('popCount');
+
+  function balloonSVG(c){
+    return `<svg viewBox="0 0 60 114">
+      <path d="M30 62 C 26 72, 36 80, 30 90 S 26 104, 31 114" stroke="#9a8a7c" stroke-width="1.2" fill="none"/>
+      <path d="M30 2 C 48 2 58 18 58 32 C 58 48 44 60 32 62 L 30 62 L 28 62 C 16 60 2 48 2 32 C 2 18 12 2 30 2 Z" fill="${c}"/>
+      <path d="M26 61 L34 61 L32 66 L28 66 Z" fill="${c}"/>
+      <ellipse cx="20" cy="20" rx="6" ry="10" fill="#fff" opacity=".45" transform="rotate(25 20 20)"/>
+      <path d="M8 34 C 10 46 18 54 26 57" stroke="rgba(0,0,0,.12)" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function makeBalloon(fromBottom = true){
+    const el = document.createElement('div');
+    el.className = 'balloon';
+    const small = innerWidth < 700;
+    const w = (small ? 46 : 60) + Math.random() * (small ? 22 : 34);
+    el.style.setProperty('--w', w + 'px');
+    const color = COLORS[(Math.random() * COLORS.length) | 0];
+    el.innerHTML = balloonSVG(color);
+    sky.appendChild(el);
+    const b = { el, color, w, h: w * 1.9, r: w * .48,
+      x: Math.random() * (innerWidth - w), y: fromBottom ? innerHeight + Math.random() * 200 : Math.random() * innerHeight * .9,
+      vx: (Math.random() - .5) * .6, vy: 0, lift: .012 + Math.random() * .012, phase: Math.random() * 6.28,
+      drag: false, popped: false, rot: 0 };
+    attach(b);
+    balloons.push(b);
+    return b;
+  }
+
+  function attach(b){
+    let sx, sy, st, last, moved;
+    b.el.addEventListener('pointerdown', e => {
+      if (b.popped) return;
+      e.preventDefault();
+      b.el.setPointerCapture(e.pointerId);
+      b.drag = true; b.el.classList.add('drag');
+      sx = e.clientX; sy = e.clientY; st = performance.now(); moved = 0;
+      b.ox = e.clientX - b.x; b.oy = e.clientY - b.y;
+      last = { x: e.clientX, y: e.clientY, t: st };
+      b.vx = b.vy = 0;
+    });
+    b.el.addEventListener('pointermove', e => {
+      if (!b.drag) return;
+      const now = performance.now(), dt = Math.max(1, now - last.t);
+      moved = Math.max(moved, Math.hypot(e.clientX - sx, e.clientY - sy));
+      b.x = e.clientX - b.ox; b.y = e.clientY - b.oy;
+      b.vx = (e.clientX - last.x) / dt * 16; b.vy = (e.clientY - last.y) / dt * 16;
+      last = { x: e.clientX, y: e.clientY, t: now };
+    });
+    const up = e => {
+      if (!b.drag) return;
+      b.drag = false; b.el.classList.remove('drag');
+      if (moved < 8 && performance.now() - st < 300) popBalloon(b);
+      else { b.vx = Math.max(-30, Math.min(30, b.vx)); b.vy = Math.max(-30, Math.min(30, b.vy)); }
+    };
+    b.el.addEventListener('pointerup', up);
+    b.el.addEventListener('pointercancel', up);
+  }
+
+  function popBalloon(b){
+    if (b.popped) return;
+    b.popped = true;
+    b.el.classList.add('pop');
+    burst(b.x + b.w / 2, b.y + b.r, b.color);
+    popSound();
+    if (navigator.vibrate) navigator.vibrate(20);
+    pops++;
+    popCountEl.textContent = `💥 ${pops} ${pops === 1 ? 'μπαλόνι' : 'μπαλόνια'}`;
+    if (pops % 10 === 0) confettiRain();
+    setTimeout(() => {
+      b.el.remove();
+      balloons.splice(balloons.indexOf(b), 1);
+      makeBalloon(true);
+    }, 1400);
+  }
+
+  const START = reduced ? 4 : (innerWidth < 700 ? 7 : 11);
+  for (let i = 0; i < START; i++) makeBalloon(false);
+  document.getElementById('addBtn').addEventListener('click', () => {
+    const b = makeBalloon(true); b.y = innerHeight - 40; b.vy = -8 - Math.random() * 4;
+  });
+
+  // scrolling gives balloons a little push
+  let lastScroll = scrollY;
+  addEventListener('scroll', () => {
+    const d = scrollY - lastScroll; lastScroll = scrollY;
+    for (const b of balloons) if (!b.drag) b.vy -= Math.max(-6, Math.min(6, d * .08));
+  }, { passive: true });
+
+  let t = 0, prev = performance.now();
+  function frame(now){
+    const dt = Math.min(2.5, (now - prev) / 16.67); prev = now; t += dt;
+    const W = innerWidth, H = innerHeight;
+
+    for (const b of balloons) {
+      if (b.popped || b.drag) continue;
+      if (b.vy > -1.3) b.vy -= b.lift * dt;                 // buoyancy, gentle max rise speed
+      b.vx += Math.sin(t * .02 + b.phase) * .01 * dt;       // breeze
+      b.vx *= Math.pow(.985, dt); b.vy *= Math.pow(.985, dt);
+      b.x += b.vx * dt; b.y += b.vy * dt;
+      if (b.x < 0) { b.x = 0; b.vx = Math.abs(b.vx) * .7; }
+      if (b.x > W - b.w) { b.x = W - b.w; b.vx = -Math.abs(b.vx) * .7; }
+      if (b.y > H + 260) { b.y = H + 260; b.vy = Math.min(b.vy, 0); }
+      if (b.y < -b.h - 20) { b.y = H + 40 + Math.random() * 120; b.x = Math.random() * (W - b.w); b.vx = (Math.random() - .5) * .6; b.vy = 0; }
+    }
+    // soft collisions
+    for (let i = 0; i < balloons.length; i++) for (let j = i + 1; j < balloons.length; j++) {
+      const a = balloons[i], c = balloons[j];
+      if (a.popped || c.popped) continue;
+      const ax = a.x + a.w / 2, ay = a.y + a.r, cx = c.x + c.w / 2, cy = c.y + c.r;
+      const dx = cx - ax, dy = cy - ay, dist = Math.hypot(dx, dy) || 1, min = a.r + c.r;
+      if (dist < min) {
+        const push = (min - dist) / dist * .5, px = dx * push, py = dy * push;
+        if (!a.drag) { a.x -= px; a.y -= py; a.vx -= px * .1; a.vy -= py * .1; }
+        if (!c.drag) { c.x += px; c.y += py; c.vx += px * .1; c.vy += py * .1; }
+      }
+    }
+    for (const b of balloons) {
+      const target = Math.max(-25, Math.min(25, b.vx * 4));
+      b.rot += (target - b.rot) * .1;
+      b.el.style.transform = `translate3d(${b.x}px, ${b.y}px, 0) rotate(${b.rot}deg)`;
+    }
+
+    // particles
+    ctx.clearRect(0, 0, W, H);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += .18 * dt; p.vx *= .99; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt; p.life -= .012 * dt;
+      if (p.life <= 0 || p.y > H + 30) { parts.splice(i, 1); continue; }
+      ctx.save(); ctx.globalAlpha = Math.min(1, p.life); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  /* ---------------- photos ---------------- */
+  function jump(el){ el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); }
+  const twins = document.getElementById('twins');
+  twins.addEventListener('click', e => { jump(twins); burst(e.clientX, e.clientY, '#f29bb5', 30, 6); });
+  document.querySelectorAll('.kid').forEach(k => {
+    const bub = k.querySelector('.bubble'); bub.textContent = k.dataset.say;
+    let tm;
+    k.addEventListener('click', e => {
+      jump(k.querySelector('img'));
+      burst(e.clientX, e.clientY, COLORS[(Math.random() * COLORS.length) | 0], 18, 5);
+      k.classList.add('say'); clearTimeout(tm); tm = setTimeout(() => k.classList.remove('say'), 1600);
+    });
+  });
+
+  /* ---------------- countdown ---------------- */
+  const $ = id => document.getElementById(id);
+  const cd = { D: $('cdD'), H: $('cdH'), M: $('cdM'), S: $('cdS') };
+  function tick(){
+    let s = Math.max(0, Math.floor((PARTY - new Date()) / 1000));
+    if (s === 0 && !tick.done) {
+      tick.done = true;
+      document.getElementById('countdown').innerHTML = '<div class="cd" style="padding:16px 28px"><b>Πάρτι τώρα! 🎉</b></div>';
+      return;
+    }
+    cd.D.textContent = Math.floor(s / 86400); s %= 86400;
+    cd.H.textContent = String(Math.floor(s / 3600)).padStart(2, '0'); s %= 3600;
+    cd.M.textContent = String(Math.floor(s / 60)).padStart(2, '0');
+    cd.S.textContent = String(s % 60).padStart(2, '0');
+  }
+  tick(); setInterval(() => !tick.done && tick(), 1000);
+
+  /* ---------------- cake ---------------- */
+  const candlesEl = document.getElementById('candles');
+  const candleColors = ['#e2574c', '#5aa6d6', '#f6c945', '#6cc08b', '#a98be0'];
+  candleColors.forEach(c => {
+    const d = document.createElement('div');
+    d.className = 'candle'; d.style.setProperty('--c', c);
+    d.innerHTML = '<div class="flame"></div>';
+    candlesEl.appendChild(d);
+  });
+  const candles = [...candlesEl.children];
+  const wish = document.getElementById('wish');
+  function blow(c){
+    if (c.classList.contains('out')) return;
+    c.classList.add('out');
+    if (candles.every(x => x.classList.contains('out'))) {
+      wish.classList.add('show'); confettiRain(); popSound();
+      setTimeout(() => { // relight for the next guest
+        candles.forEach(x => x.classList.remove('out')); wish.classList.remove('show');
+      }, 6000);
+    }
+  }
+  candles.forEach(c => {
+    c.addEventListener('click', () => blow(c));
+  });
+})();
+</script>
+</body>
+</html>
