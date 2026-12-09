@@ -103,6 +103,9 @@
   .again{margin-top:1rem; border:0; border-radius:999px; padding:12px 22px; font:inherit; font-weight:800; background:var(--ink); color:#fff; cursor:pointer; display:none}
   .tile:hover{transform:translateY(-6px) rotate(-1deg)}
   .tile .ico{font-size:2.4rem}
+  .cal{display:inline-flex; flex-direction:column; width:42px; border-radius:8px; overflow:hidden; background:#fff; box-shadow:0 4px 10px rgba(0,0,0,.15); vertical-align:middle; line-height:1}
+  .cal-m{background:var(--red); color:#fff; font:800 .58rem/1 Manrope,sans-serif; letter-spacing:.1em; padding:3px 0}
+  .cal-d{font:700 1.2rem/1 Comfortaa,sans-serif; color:var(--ink); padding:4px 0 5px}
   .tile .k{font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); font-weight:800; margin-top:.4rem}
   .tile .v{font-family:Comfortaa; font-size:clamp(1.3rem,2.6vw,1.7rem); font-weight:700; margin-top:.3rem}
   .tile a{color:var(--blue); font-weight:800; text-decoration:none; display:inline-block; margin-top:.6rem}
@@ -192,7 +195,7 @@
 <section id="details">
   <h2 class="section-title reveal">Πότε & πού 📍</h2>
   <div class="tiles">
-    <div class="tile reveal"><div class="ico">📅</div><div class="k">Ημέρα</div><div class="v">Σάββατο 12/12</div></div>
+    <div class="tile reveal"><div class="ico"><span class="cal" aria-label="12 Δεκεμβρίου"><span class="cal-m">ΔΕΚ</span><span class="cal-d">12</span></span></div><div class="k">Ημέρα</div><div class="v">Σάββατο 12/12</div></div>
     <div class="tile reveal"><div class="ico">🕘</div><div class="k">Ώρα</div><div class="v">21:00</div></div>
     <div class="tile reveal"><div class="ico">🏠</div><div class="k">Διεύθυνση</div><div class="v">Παπάγου 112<br>4ος όροφος</div>
       <a href="https://www.google.com/maps/search/?api=1&query=%CE%A0%CE%B1%CF%80%CE%AC%CE%B3%CE%BF%CF%85+112" target="_blank" rel="noopener">Άνοιγμα στον χάρτη →</a></div>
