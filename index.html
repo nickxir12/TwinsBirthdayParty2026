@@ -385,7 +385,7 @@
     }, 1400);
   }
 
-  const START = reduced ? 5 : (innerWidth < 700 ? 10 : 17);
+  const START = reduced ? 4 : (innerWidth < 700 ? 6 : 17);
   for (let i = 0; i < START; i++) makeBalloon(false);
   document.getElementById('addBtn').addEventListener('click', () => {
     const b = makeBalloon(true); b.y = innerHeight - 40; b.vy = -8 - Math.random() * 4;
