@@ -80,9 +80,18 @@
   /* ---------- details ---------- */
   .tiles{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; width:min(980px,100%); margin-top:5vh}
   .tile{background:#fffaf2; border-radius:24px; padding:28px 18px; box-shadow:0 20px 40px -20px rgba(80,50,20,.3); transition:transform .25s}
+  /* ---------- music ---------- */
+  .music{position:fixed; left:16px; bottom:16px; z-index:70; display:flex; align-items:flex-end; gap:10px}
+  .music button{border:0; border-radius:999px; padding:12px 16px; font:inherit; font-weight:800; background:#fffaf2; color:var(--ink); cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.14); display:flex; align-items:center; gap:8px; white-space:nowrap}
+  .music button .eq{display:inline-flex; gap:2px; align-items:flex-end; height:14px}
+  .music button .eq i{width:3px; background:var(--red); border-radius:2px; height:4px}
+  .music.playing button .eq i{animation:eq .8s ease-in-out infinite alternate}
+  .music.playing button .eq i:nth-child(2){animation-delay:-.3s} .music.playing button .eq i:nth-child(3){animation-delay:-.6s}
+  @keyframes eq{from{height:3px}to{height:14px}}
+  @media (max-width:760px){ .music button .lbl{display:none} }
   /* ---------- spotify ---------- */
   .spot{width:min(720px,100%); margin-top:4vh}
-  .spot iframe{width:100%; height:352px; border:0; border-radius:18px; box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
+  .spot iframe{width:100%; height:480px; border:0; border-radius:18px; box-shadow:0 20px 40px -20px rgba(0,0,0,.35)}
   .spot-btn{display:inline-flex; align-items:center; gap:10px; margin-top:3vh; padding:16px 26px; border-radius:999px; background:#1db954; color:#fff; font-weight:800; font-size:1.1rem; text-decoration:none; box-shadow:0 12px 28px -8px rgba(29,185,84,.6); transition:transform .15s}
   .spot-btn:hover{transform:translateY(-2px) scale(1.02)}
   .spot-btn svg{width:24px; height:24px}
@@ -217,7 +226,7 @@
     Πρόσθεσε το τραγούδι σου
   </a>
   <div class="spot reveal">
-    <iframe src="https://open.spotify.com/embed/playlist/5uX8wP2afMo4bM5Y9RSzE3?utm_source=generator" allow="clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify playlist του πάρτι"></iframe>
+    <div id="spotEmbed"></div>
   </div>
 </section>
 
@@ -225,6 +234,11 @@
   Σας περιμένουμε! 🎈
   <small>Σάββατο 12/12 · 21:00 · 4ος όροφος, Παπάγου 112</small>
 </footer>
+
+<div class="music" id="music">
+  <button id="musicBtn" aria-label="Μουσική"><span class="eq"><i></i><i></i><i></i></span><span id="musicIco">▶</span><span class="lbl">Happy Birthday · Έφη Θώδη</span></button>
+  <audio id="song" src="audio/happy-birthday.mp3" loop preload="auto"></audio>
+</div>
 
 <div class="hud">
   <div class="count" id="popCount">💥 0 μπαλόνια</div>
@@ -503,6 +517,51 @@
   }
   againBtn.addEventListener('click', buildQuiz);
   buildQuiz();
+
+  /* ---------------- music (mp3) ---------------- */
+  const music = document.getElementById('music'), musicIco = document.getElementById('musicIco');
+  const song = document.getElementById('song');
+  song.volume = .7;
+  let userPaused = false;
+  const setUI = () => { const on = !song.paused; music.classList.toggle('playing', on); musicIco.textContent = on ? '❚❚' : '▶'; };
+  song.addEventListener('play', setUI); song.addEventListener('pause', setUI);
+  song.addEventListener('error', () => { music.style.display = 'none'; });
+  document.getElementById('musicBtn').addEventListener('click', e => {
+    e.stopPropagation();
+    if (song.paused) {
+      userPaused = false; pausedBySpotify = false;
+      if (spotify && spotifyPlaying) spotify.pause();   // our song takes over from Spotify
+      song.play().catch(() => {});
+    } else { userPaused = true; song.pause(); }
+  });
+
+  // Spotify playlist: pause our song while Spotify plays, resume when it stops
+  let spotify = null, spotifyPlaying = false, pausedBySpotify = false;
+  window.onSpotifyIframeApiReady = api => {
+    api.createController(document.getElementById('spotEmbed'),
+      { uri: 'spotify:playlist:5uX8wP2afMo4bM5Y9RSzE3', width: '100%', height: 480 },
+      ctrl => {
+        spotify = ctrl;
+        ctrl.addListener('playback_update', e => {
+          const d = e.data || {};
+          const playing = !d.isPaused && !d.isBuffering;
+          if (playing === spotifyPlaying) return;
+          spotifyPlaying = playing;
+          if (playing) {
+            if (!song.paused) { pausedBySpotify = true; song.pause(); }
+          } else if (pausedBySpotify && !userPaused) {
+            pausedBySpotify = false; song.play().catch(() => {});
+          }
+        });
+      });
+  };
+  const spTag = document.createElement('script'); spTag.src = 'https://open.spotify.com/embed/iframe-api/v1'; spTag.async = true; document.body.appendChild(spTag);
+  // start the song on the visitor's first interaction (browsers block autoplay with sound)
+  const firstTouch = () => {
+    if (!userPaused && song.paused && !spotifyPlaying) song.play().catch(() => {});
+    removeEventListener('pointerdown', firstTouch, true);
+  };
+  addEventListener('pointerdown', firstTouch, true);
 
   /* ---------------- countdown ---------------- */
   const $ = id => document.getElementById(id);
